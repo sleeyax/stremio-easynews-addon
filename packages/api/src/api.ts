@@ -1,4 +1,4 @@
-import { createBasic } from './utils.js';
+import { createBasic, sanitizeQuery } from './utils.js';
 import { EasynewsSearchResponse, FileData, SearchOptions } from './types.js';
 
 export class EasynewsAPI {
@@ -44,7 +44,7 @@ export class EasynewsAPI {
       s3d: sort3Direction,
       pby: maxResults.toString(),
       safeO: '0',
-      gps: query,
+      gps: sanitizeQuery(query),
     };
 
     const url = new URL(`${this.baseUrl}/2.0/search/solr-search/advanced`);

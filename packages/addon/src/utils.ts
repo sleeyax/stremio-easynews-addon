@@ -24,8 +24,8 @@ export function sanitizeTitle(title: string) {
     title
       // replace common symbols with words
       .replaceAll('&', 'and')
-      // replace common separators (., _, -, whitespace) with a single space
-      .replace(/[\.\-_:\s]+/g, ' ')
+      // replace common separators (., _, -, :, /, long dashes, whitespace) with a single space
+      .replace(/[\.\-_:/–—\s]+/g, ' ')
       // remove non-alphanumeric characters except for accented characters
       .replace(/[^\w\sÀ-ÿ]/g, '')
       // to lowercase + remove spaces at the beginning and end
