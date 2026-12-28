@@ -26,6 +26,8 @@ describe('sanitizeTitle', () => {
     ['Amérîcâ', 'amérîcâ'],
     ["D'où vient-il?", 'doù vient il'],
     ['Fête du cinéma', 'fête du cinéma'],
+    ['Fahrenheit 9/11', 'fahrenheit 9 11'],
+    ['Thor – Ragnarok', 'thor ragnarok'],
   ])("sanitizes the title '%s'", (input, expected) => {
     expect(sanitizeTitle(input)).toBe(expected);
   });
@@ -47,4 +49,17 @@ describe('matchesTitle', () => {
   ])("matches the title '%s' with query '%s'", (title, query, expected) => {
     expect(matchesTitle(title, query, false)).toBe(expected);
   });
+
+  it.each([
+    ['Thor.Ragnarok.2017.1080p.BluRay.x264', 'Thor: Ragnarok', true],
+    ['Fahrenheit.9.11.2004.1080p.BluRay.x264', 'Fahrenheit 9/11', true],
+    ['Face.Off.1997.1080p.BluRay.x264', 'Face/Off', true],
+    ['What.About.Bob.1991.1080p.BluRay.x264', 'What About Bob?', true],
+    ['Thor.2011.1080p.BluRay.x264', 'Thor: Ragnarok', false],
+  ])(
+    "strictly matches the title '%s' with query '%s'",
+    (title, query, expected) => {
+      expect(matchesTitle(title, query, true)).toBe(expected);
+    }
+  );
 });
